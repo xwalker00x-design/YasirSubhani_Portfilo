@@ -15,7 +15,8 @@ import { usePageTitle } from "../../../hooks/usePageTitle";
 const MetaTraderServicePage = () => {
   usePageTitle(
     "MetaTrader Programming | TradeShield",
-    "Custom MT5 indicators, EAs, and MQL5 development by Yasir Subhani — TradeShield."
+    "Custom MT5 indicators, EAs, and MQL5 development by Yasir Subhani — TradeShield.",
+    "/trading/services/metatrader"
   );
 
   return (

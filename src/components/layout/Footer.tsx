@@ -174,8 +174,8 @@ const Footer = () => {
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-600 text-[13px]">
           <p>© {currentYear} Yasir Subhani. Designed with passion.</p>
           <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <Link to="/trading/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/trading/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

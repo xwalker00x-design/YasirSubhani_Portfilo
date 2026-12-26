@@ -13,7 +13,8 @@ const TradeShieldLegalPage = ({ type }: Props) => {
     isPrivacy ? "Privacy Policy | TradeShield" : "Terms & Conditions | TradeShield",
     isPrivacy
       ? "TradeShield privacy policy — how we handle your data and project files."
-      : "TradeShield terms and conditions for custom trading tool services."
+      : "TradeShield terms and conditions for custom trading tool services.",
+    isPrivacy ? "/trading/privacy" : "/trading/terms",
   );
 
   return (

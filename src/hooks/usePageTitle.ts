@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const SITE = "https://yasirsubhani.tech";
-const DEFAULT_IMAGE = `${SITE}/logo.png`;
+const DEFAULT_IMAGE = `${SITE}/og-share.jpg`;
 
 const upsertMeta = (
   attr: "name" | "property",

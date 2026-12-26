@@ -17,7 +17,8 @@ const PlatformToolsPage = () => {
     platform
       ? `${platform.name} Tools | TradeShield`
       : "Trading Tools | TradeShield",
-    platform?.tagline ?? "Custom trading tools by Yasir Subhani"
+    platform?.tagline ?? "Custom trading tools by Yasir Subhani",
+    platformId ? `/trading/tools/${platformId}` : "/trading/tools"
   );
 
   if (!platform) {

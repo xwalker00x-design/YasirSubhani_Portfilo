@@ -23,7 +23,8 @@ const platformPreview: Partial<Record<string, ChartPreviewVariant>> = {
 const TradingToolsHub = () => {
   usePageTitle(
     "Trading Tools | TradeShield",
-    "Custom indicators and EAs for MetaTrader 5, TradingView, and more — TradeShield by Yasir Subhani."
+    "Custom indicators and EAs for MetaTrader 5, TradingView, and more — TradeShield by Yasir Subhani.",
+    "/trading/tools"
   );
 
   return (

@@ -20,7 +20,8 @@ const TradeShieldHome = () => {
 
   usePageTitle(
     "TradeShield | Custom MT5 & TradingView Tools",
-    "TradeShield by Yasir Subhani — custom MT5 indicators, TradingView Pine Script, EA modifications, and fair INR pricing for traders."
+    "TradeShield by Yasir Subhani — custom MT5 indicators, TradingView Pine Script, EA modifications, and fair INR pricing for traders.",
+    "/trading"
   );
 
   useEffect(() => {

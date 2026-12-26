@@ -12,7 +12,8 @@ import { usePageTitle } from "../../../hooks/usePageTitle";
 const TradingViewServicePage = () => {
   usePageTitle(
     "TradingView & Pine Script | TradeShield",
-    "Custom Pine Script indicators, strategies, and conversions — TradeShield by Yasir Subhani."
+    "Custom Pine Script indicators, strategies, and conversions — TradeShield by Yasir Subhani.",
+    "/trading/services/tradingview"
   );
 
   return (
