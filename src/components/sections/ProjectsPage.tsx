@@ -237,7 +237,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
                         key={index}
                         onClick={() => setCurrentImageIndex(index)}
                         className={`w-3 h-3 rounded-full transition-all ${index === currentImageIndex
-                          ? "bg-[#915EFF] scale-125"
+                          ? "bg-[#d4784a] scale-125"
                           : "bg-gray-600 hover:bg-gray-500"
                           }`}
                       />
@@ -286,7 +286,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => window.open(getPreferredStoreLink(), "_blank")}
-                        className="w-full bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] hover:from-[#7B4FD9] hover:to-[#915EFF] text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                        className="w-full bg-gradient-to-r from-[#d4784a] to-[#c9845c] hover:from-[#c9845c] hover:to-[#d4784a] text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                       >
                         <span className="text-xl">⬇️</span>
                         Download for your device
@@ -327,7 +327,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => window.open(project.liveLink, "_blank")}
-                    className="w-full bg-gradient-to-r from-[#915EFF] to-[#3b82f6] text-white px-6 py-4 rounded-xl font-black uppercase tracking-widest transition-all duration-300 shadow-[0_10px_30px_rgba(145,94,255,0.4)] flex items-center justify-center gap-3"
+                    className="w-full bg-[#d4784a] text-[#101411] px-6 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-3"
                   >
                     <span>VISIT LIVE WEBSITE</span>
                     <span className="text-xl">🌐</span>
@@ -371,11 +371,11 @@ const ProjectCard: React.FC<TProject & { index: number; onProjectClick: (project
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.05 }}
       whileHover={{ y: -10 }}
-      className={`group relative h-full flex flex-col bg-[#0f0f1a]/80 border ${featured ? 'border-[#915EFF]/50' : 'border-white/5'} backdrop-blur-xl p-6 rounded-[2.5rem] transition-all duration-500 cursor-pointer overflow-hidden shadow-2xl hover:shadow-[0_20px_50px_rgba(145,94,255,0.15)]`}
+      className={`group relative h-full flex flex-col bg-[#1a1f1c] border ${featured ? 'border-[#d4784a]/50' : 'border-[#f4efe6]/10'} p-6 rounded-[1.5rem] transition-all duration-500 cursor-pointer overflow-hidden hover:border-[#d4784a]/40`}
       onClick={() => onProjectClick({ name, description, tags, image, appStoreLink, playStoreLink, featured, liveLink })}
     >
       {/* Dynamic Background Glow */}
-      <div className={`absolute -top-24 -right-24 w-48 h-48 rounded-full blur-[80px] opacity-0 group-hover:opacity-20 transition-opacity duration-1000 ${featured ? 'bg-[#915EFF]' : 'bg-blue-500'}`} />
+      <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full blur-[80px] opacity-0 group-hover:opacity-20 transition-opacity duration-1000 bg-[#d4784a]" />
 
       {/* Project Image Container */}
       <div className="relative w-full aspect-square md:aspect-video rounded-[1.5rem] overflow-hidden bg-black/40 border border-white/5 flex items-center justify-center p-4">
@@ -389,16 +389,16 @@ const ProjectCard: React.FC<TProject & { index: number; onProjectClick: (project
         
         {featured && (
           <div className="absolute top-4 left-4 z-10">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#915EFF]/10 border border-[#915EFF]/30 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#915EFF] animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#a78bfa]">Featured</span>
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4784a]/10 border border-[#d4784a]/30 backdrop-blur-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d4784a] animate-pulse" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#d4784a]">Featured</span>
             </div>
           </div>
         )}
       </div>
 
       <div className="mt-8 flex-grow flex flex-col">
-        <h3 className="text-white font-black text-2xl mb-3 tracking-tighter group-hover:text-[#915EFF] transition-colors duration-300 line-clamp-1">
+        <h3 className="text-white font-black text-2xl mb-3 tracking-tighter group-hover:text-[#d4784a] transition-colors duration-300 line-clamp-1">
           {name}
         </h3>
         <p className="text-gray-400 text-sm leading-relaxed line-clamp-3 mb-6 font-medium">
@@ -422,8 +422,9 @@ const ProjectCard: React.FC<TProject & { index: number; onProjectClick: (project
 
 const ProjectsPage = () => {
   usePageTitle(
-    "Projects | Web Apps, Flutter Apps, and SaaS — Yasir Subhani",
-    "Shipped work by Yasir Subhani: SaaS, Flutter and Android apps, websites, and real-estate products including RealtorOne."
+    "Projects | AI Agents, Flutter Apps, SaaS & RealtorOne — Yasir Subhani",
+    "Shipped work by Yasir Subhani: AI agent workflows, Flutter/Android apps, React/Next SaaS, and RealtorOne Pull SaaS products.",
+    "/projects",
   );
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [showAll, setShowAll] = useState(false);
@@ -482,14 +483,14 @@ const ProjectsPage = () => {
           viewport={{ once: true, amount: 0.25 }}
           className="text-center mb-16"
         >
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mb-4"
           >
-            All Projects
-          </motion.h2>
+            Projects by Yasir Subhani
+          </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -524,7 +525,7 @@ const ProjectsPage = () => {
                 setShowAll(false);
               }}
               className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${selectedCategory === category
-                ? "bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] text-white shadow-lg scale-105"
+                ? "bg-gradient-to-r from-[#d4784a] to-[#c9845c] text-white shadow-lg scale-105"
                 : "bg-gray-800 text-gray-300 hover:bg-gray-700 hover:scale-105"
                 }`}
             >
@@ -597,7 +598,7 @@ const ProjectsPage = () => {
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setShowAll(!showAll)}
-              className="bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] hover:from-[#7B4FD9] hover:to-[#915EFF] text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="bg-gradient-to-r from-[#d4784a] to-[#c9845c] hover:from-[#c9845c] hover:to-[#d4784a] text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               {showAll ? "Show Less" : `View More (${filteredProjects.length - 12} more)`}
             </motion.button>

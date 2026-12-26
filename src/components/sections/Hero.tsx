@@ -1,16 +1,15 @@
-import { motion } from "framer-motion";
-import { Suspense, lazy } from "react";
-const ParticlesBackgroundLazy = lazy(() => import("../canvas/ParticlesBackground"));
-const StarsCanvas = lazy(() => import("../canvas/Stars"));
-import Magnetic from "../atoms/Magnetic";
+import { motion, useReducedMotion } from "framer-motion";
 import { loadResumeDataAsync, toPdfOptions } from "../../data/resumeStore";
 import { downloadResumePdf } from "../../utils/resumePdf";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion();
+
   usePageTitle(
-    "Yasir Subhani | AI App Developer & Full-Stack Developer",
-    "Hire Yasir Subhani, an AI app developer and full-stack developer in Kolkata. Flutter and Android apps, React and Next.js websites, SaaS products, and AI features. Available for remote freelance work."
+    "Yasir Subhani | AI Agent Manager & Full-Stack Developer",
+    "AI Agent Manager and full-stack developer in Kolkata. AI agents for client workflows, React/Next.js/TypeScript, Flutter apps, and RealtorOne Pull SaaS. Remote worldwide.",
+    "/",
   );
 
   const handleQuickDownloadResume = async () => {
@@ -18,178 +17,157 @@ const Hero = () => {
     downloadResumePdf(data.personal, "YasirSubhani-Resume.pdf", toPdfOptions(data));
   };
 
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
   return (
-    <section className="relative w-full h-screen mx-auto overflow-hidden bg-transparent flex items-center justify-center">
-      {/* Optimized Background */}
-      <div className="absolute inset-0 z-0">
-        <Suspense fallback={<div className="w-full h-full bg-[#05050a]" />}>
-          <ParticlesBackgroundLazy />
-        </Suspense>
-      </div>
+    <section className="relative min-h-[100svh] w-full overflow-x-clip bg-[#101411] text-[#f4efe6]">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 18% 20%, rgba(212,120,74,0.18), transparent 32%), radial-gradient(circle at 80% 70%, rgba(90,122,110,0.22), transparent 36%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(244,239,230,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,0.4) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+        }}
+      />
 
-      {/* Neural Grid Pattern */}
-      <div className="absolute inset-0 opacity-[0.05] z-0">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(rgba(145,94,255,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(145,94,255,0.2) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }} />
-      </div>
-      
-      {/* Floating Ambient Dots */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-[#915EFF] rounded-full"
-            initial={{ 
-              top: `${Math.random() * 100}%`, 
-              left: `${Math.random() * 100}%`,
-              opacity: 0.2
-            }}
-            animate={{ 
-              y: [0, -40, 0],
-              opacity: [0.2, 0.6, 0.2],
-              scale: [1, 1.5, 1]
-            }}
-            transition={{ 
-              duration: 5 + Math.random() * 5, 
-              repeat: Infinity,
-              delay: i * 0.5
-            }}
-          />
-        ))}
-      </div>
-      
-      {/* Ambient Glows */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#915EFF] opacity-[0.1] blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#3b82f6] opacity-[0.1] blur-[120px] pointer-events-none" />
-
-      {/* Stars Background Component */}
-      <div className="absolute inset-0 z-[-1]">
-        <Suspense fallback={null}>
-          <StarsCanvas />
-        </Suspense>
-      </div>
-
-      {/* Technical HUD Overlay (Agency Style) */}
-      <div className="absolute top-24 left-10 hidden xl:flex flex-col gap-4 z-20 pointer-events-none">
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1 }}
-          className="flex flex-col gap-1 border-l-2 border-[#915EFF]/30 pl-4 py-2"
-        >
-          <span className="text-[10px] text-gray-500 font-black tracking-[0.3em] uppercase">Based</span>
-          <span className="text-white text-xs font-bold font-mono tracking-widest">KOLKATA · REMOTE</span>
-        </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.2 }}
-          className="flex flex-col gap-1 border-l-2 border-blue-500/30 pl-4 py-2"
-        >
-          <span className="text-[10px] text-gray-500 font-black tracking-[0.3em] uppercase">Focus</span>
-          <span className="text-white text-xs font-bold font-mono tracking-widest">WEB · MOBILE · SAAS</span>
-        </motion.div>
-      </div>
-
-      <div className="absolute top-24 right-10 hidden xl:flex flex-col items-end gap-4 z-20 pointer-events-none">
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.4 }}
-          className="flex flex-col items-end gap-1 border-r-2 border-[#915EFF]/30 pr-4 py-2"
-        >
-          <span className="text-[10px] text-gray-500 font-black tracking-[0.3em] uppercase">Status</span>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-white text-xs font-bold font-mono tracking-widest uppercase">Open for work</span>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 text-center">
-        <motion.div
-           initial={{ opacity: 0, y: 30 }}
-           animate={{ opacity: 1, y: 0 }}
-           transition={{ duration: 0.8 }}
-           className="flex flex-col items-center"
-        >
-          {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#915EFF]/40 bg-[#915EFF]/10 mb-10">
-             <span className="w-2 h-2 rounded-full bg-[#915EFF] animate-pulse" />
-             <span className="text-[#a78bfa] text-xs font-bold uppercase tracking-[0.2em]">Available for freelance · Remote</span>
-          </div>
-
-          <h1 className="text-white font-black text-[42px] sm:text-[64px] md:text-[80px] lg:text-[92px] leading-[0.95] tracking-tighter mb-8">
-            <span className="text-white">I build products</span> <br />
-            <span className="bg-gradient-to-r from-[#915EFF] via-[#3b82f6] to-[#a78bfa] bg-clip-text text-transparent italic">clients can ship.</span>
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center gap-10 px-6 pb-16 pt-28 md:min-h-[100svh] md:flex-row md:items-center md:gap-8 md:px-10">
+        <div className="max-w-xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4784a]">
+            Kolkata · remote · open
+          </p>
+          <h1 className="mt-5 font-['Fraunces',serif] text-[46px] font-medium leading-[0.95] tracking-[-0.03em] sm:text-[64px] lg:text-[76px]">
+            Products that
+            <br />
+            leave the bench.
           </h1>
-
-          <p className="text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-12 font-medium">
-            I'm <span className="text-white font-semibold">Yasir Subhani</span>, an AI app developer and full-stack developer with 6+ years
-            shipping TypeScript, Next.js, Flutter, and Android apps — including{" "}
-            <span className="text-white">Pull SaaS</span> and the{" "}
-            <span className="text-white">RealtorOne</span> broker app on Google Play.
+          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[#c9c2b4]">
+            Yasir Subhani builds the web app, the Flutter phone, and the API behind them.
+            Six years shipping TypeScript, Next.js, and Android — including Pull SaaS and the RealtorOne broker app.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <Magnetic>
-              <motion.button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-[#7B4FD9] text-white font-black rounded-2xl shadow-[0_15px_60px_rgba(123,79,217,0.4)] transition-all tracking-widest text-sm"
-              >
-                SEE RECENT WORK
-              </motion.button>
-            </Magnetic>
-            
-            <Magnetic>
-              <motion.button
-                onClick={handleQuickDownloadResume}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-white/5 border border-white/10 text-[#a78bfa] font-black rounded-2xl backdrop-blur-md transition-all tracking-widest text-sm shadow-[0_0_30px_rgba(145,94,255,0.1)]"
-              >
-                DOWNLOAD RESUME
-              </motion.button>
-            </Magnetic>
-
-            <Magnetic>
-              <motion.button
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-white/5 border border-white/10 text-white font-black rounded-2xl backdrop-blur-md transition-all tracking-widest text-sm"
-              >
-                START A PROJECT
-              </motion.button>
-            </Magnetic>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollTo("projects")}
+              className="rounded-full bg-[#f4efe6] px-5 py-3 text-sm font-semibold text-[#101411] transition hover:bg-white"
+            >
+              See recent work
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo("contact")}
+              className="rounded-full border border-[#f4efe6]/25 px-5 py-3 text-sm font-semibold text-[#f4efe6] transition hover:border-[#d4784a]"
+            >
+              Start a project
+            </button>
+            <button
+              type="button"
+              onClick={handleQuickDownloadResume}
+              className="px-2 py-3 text-sm text-[#c9c2b4] underline-offset-4 hover:text-[#f4efe6] hover:underline"
+            >
+              Resume
+            </button>
           </div>
-        </motion.div>
-      </div>
 
-      {/* Social Indicator */}
-      <div className="absolute bottom-10 left-10 hidden lg:flex flex-col gap-6 text-gray-600">
-        <div className="w-[1px] h-12 bg-white/10 mx-auto mb-2" />
-        <span className="rotate-90 origin-left text-[10px] uppercase tracking-[0.5em] mb-4">Follow</span>
-      </div>
-      
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 right-10 hidden lg:flex flex-col items-center gap-6">
-        <div className="w-6 h-10 rounded-full border-2 border-white/10 flex justify-center p-2">
-           <motion.div 
-             animate={{ y: [0, 12, 0] }}
-             transition={{ duration: 1.5, repeat: Infinity }}
-             className="w-1.5 h-1.5 rounded-full bg-[#915EFF]"
-           />
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#f4efe6]/10 pt-6">
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8f877a]">Now</dt>
+              <dd className="mt-1 text-sm text-[#f4efe6]">Pull SaaS</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8f877a]">Stack</dt>
+              <dd className="mt-1 text-sm text-[#f4efe6]">Web + Flutter</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8f877a]">Reply</dt>
+              <dd className="mt-1 text-sm text-[#f4efe6]">1 business day</dd>
+            </div>
+          </dl>
         </div>
+
+        <DeviceBench still={Boolean(reduceMotion)} />
       </div>
     </section>
   );
 };
+
+const DeviceBench = ({ still }: { still: boolean }) => (
+  <div className="relative mx-auto h-[420px] w-full max-w-[460px] shrink-0 [perspective:1400px] md:h-[480px]">
+    <motion.div
+      className="absolute left-0 top-10 w-[78%] [transform-style:preserve-3d]"
+      style={{ transform: "rotateY(-16deg) rotateX(8deg)" }}
+      animate={still ? undefined : { y: [0, -8, 0] }}
+      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <div className="overflow-hidden rounded-xl border border-[#f4efe6]/15 bg-[#1a1f1c] shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
+          <span className="h-2 w-2 rounded-full bg-[#d4784a]" />
+          <span className="h-2 w-2 rounded-full bg-[#8aa090]" />
+          <span className="h-2 w-2 rounded-full bg-[#5a6a62]" />
+          <span className="ml-2 font-mono text-[10px] text-[#8f877a]">realtorone.org</span>
+        </div>
+        <div className="grid grid-cols-[88px_1fr] min-h-[250px]">
+          <div className="border-r border-white/10 p-3">
+            <p className="font-mono text-[9px] uppercase tracking-widest text-[#d4784a]">Pipeline</p>
+            <div className="mt-3 space-y-2">
+              {["Leads", "Tours", "Offers"].map((item) => (
+                <div key={item} className="rounded bg-white/5 px-2 py-1.5 text-[11px] text-[#f4efe6]">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="p-4">
+            <p className="text-xs text-[#8f877a]">Active listings</p>
+            <p className="mt-1 font-['Fraunces',serif] text-3xl text-[#f4efe6]">24</p>
+            <div className="mt-4 space-y-2">
+              {[72, 48, 88].map((width) => (
+                <div key={width} className="h-2 rounded-full bg-white/10">
+                  <div className="h-2 rounded-full bg-[#d4784a]" style={{ width: `${width}%` }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+
+    <motion.div
+      className="absolute bottom-2 right-2 w-[168px] sm:w-[190px] [transform-style:preserve-3d]"
+      style={{ transform: "rotateY(18deg) rotateX(4deg)" }}
+      animate={still ? undefined : { y: [0, 10, 0] }}
+      transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <div className="rounded-[28px] border border-[#f4efe6]/20 bg-[#0c0f0d] p-2 shadow-[0_24px_50px_rgba(0,0,0,0.5)]">
+        <div className="overflow-hidden rounded-[22px] bg-[#171c19]">
+          <div className="flex justify-center py-2">
+            <span className="h-1 w-10 rounded-full bg-white/20" />
+          </div>
+          <div className="px-3 pb-4">
+            <p className="font-mono text-[9px] uppercase tracking-widest text-[#d4784a]">Flutter</p>
+            <p className="mt-1 font-['Fraunces',serif] text-lg leading-tight text-[#f4efe6]">Broker app</p>
+            <div className="mt-3 space-y-2">
+              {["New lead", "Site visit", "Follow up"].map((row) => (
+                <div key={row} className="flex items-center justify-between rounded-lg bg-white/5 px-2 py-2 text-[11px]">
+                  <span>{row}</span>
+                  <span className="text-[#8aa090]">live</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  </div>
+);
 
 export default Hero;

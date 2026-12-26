@@ -1,3 +1,4 @@
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { motion } from "framer-motion";
 
 type GearItem = {
@@ -64,6 +65,12 @@ const offsiteLaptopItems: GearItem[] = [
 ];
 
 export default function Gear() {
+  usePageTitle(
+    "Gear & Setup | Yasir Subhani",
+    "Home PC and laptop setup Yasir Subhani uses for full-stack, Flutter, and AI agent development.",
+    "/gear",
+  );
+
   return (
     <section className="max-w-6xl mx-auto px-6 py-16">
       <div className="flex items-center gap-4 mb-6">
@@ -73,14 +80,14 @@ export default function Gear() {
           className="w-10 h-10 rounded-md object-cover select-none"
           loading="lazy"
         />
-        <motion.h2
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="text-3xl md:text-4xl font-bold text-white"
         >
-          PC Setup
-        </motion.h2>
+          Developer gear & setup
+        </motion.h1>
       </div>
 
       <motion.p

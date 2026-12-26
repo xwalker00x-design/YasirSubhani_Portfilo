@@ -33,40 +33,59 @@ type ServicesProps = { asPage?: boolean };
 const Services = ({ asPage = false }: ServicesProps) => {
   usePageTitle(
     asPage
-      ? "Services | Web, Mobile, SaaS, and AI Developer — Yasir Subhani"
-      : "Yasir Subhani | AI App Developer & Full-Stack Developer",
-    "Freelance developer in Kolkata for websites, Flutter and Android apps, SaaS, Laravel, React, Next.js, and AI features. Remote work available."
+      ? "Services | AI Agents, Web, Mobile & SaaS — Yasir Subhani"
+      : "Yasir Subhani | AI Agent Manager & Full-Stack Developer",
+    asPage
+      ? "Hire Yasir Subhani for AI agents, React/Next/TypeScript web apps, Flutter mobile, SaaS products, and RealtorOne client workflows. Remote from Kolkata."
+      : "AI Agent Manager and full-stack developer in Kolkata. AI agents for client workflows, React/Next/TypeScript, Flutter, and RealtorOne Pull SaaS.",
+    asPage ? "/services" : "/",
   );
 
   return (
-    <div className={`max-w-7xl mx-auto px-6 ${asPage ? "pt-28 pb-20" : "py-16"}`}>
-      <p className="text-[#a78bfa] text-xs font-bold uppercase tracking-[0.25em] mb-3">Services</p>
+    <div
+      className={`mx-auto max-w-7xl px-6 sm:px-16 ${
+        asPage ? "bg-[#101411] pb-20 pt-28 text-[#f4efe6]" : "py-16"
+      }`}
+    >
+      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4784a]">
+        Services
+      </p>
       {asPage ? (
-        <h1 className="text-white font-black text-3xl sm:text-5xl tracking-tight max-w-3xl">
+        <h1 className="mt-4 max-w-3xl font-['Fraunces',serif] text-[36px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[48px]">
           Web, mobile, SaaS, and AI. One developer.
         </h1>
       ) : (
-        <h2 className="text-white font-black text-3xl sm:text-5xl tracking-tight max-w-3xl">
-          Web, mobile, SaaS, and AI. One developer.
+        <h2 className="mt-4 max-w-3xl font-['Fraunces',serif] text-[36px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[48px]">
+          What I actually build.
         </h2>
       )}
-      <p className="text-gray-400 mt-4 max-w-2xl text-base sm:text-lg leading-relaxed">
-        I am a freelance full-stack developer in Kolkata. Clients hire me for React and Next.js websites, Flutter and Android apps, Laravel and Node backends, SaaS products, and AI features inside software they already run.
+      <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[#c9c2b4] sm:text-[17px]">
+        Freelance full-stack work in Kolkata: React and Next.js websites, Flutter and Android apps, Laravel and Node backends, SaaS products, and AI features inside software you already run.
       </p>
 
-      <div className="grid md:grid-cols-2 gap-4 mt-10">
-        {services.map((service) => (
-          <article key={service.title} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-            <h2 className="text-white font-bold text-lg">{service.title}</h2>
-            <p className="text-gray-400 mt-2 leading-relaxed">{service.text}</p>
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        {services.map((service, index) => (
+          <article
+            key={service.title}
+            className="rounded-2xl border border-[#f4efe6]/10 bg-[#1a1f1c] p-6"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8f877a]">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-2 font-['Fraunces',serif] text-2xl text-[#f4efe6]">{service.title}</h3>
+            <p className="mt-2 leading-relaxed text-[#c9c2b4]">{service.text}</p>
           </article>
         ))}
       </div>
 
-      <p className="text-gray-500 text-sm mt-6">
-        <Link to="/projects" className="text-[#a78bfa] hover:text-white">See shipped work</Link>
+      <p className="mt-6 text-sm text-[#8f877a]">
+        <Link to="/projects" className="text-[#d4784a] hover:text-[#f4efe6]">
+          See shipped work
+        </Link>
         {" · "}
-        <Link to="/#contact" className="text-[#a78bfa] hover:text-white">Start a project</Link>
+        <Link to="/#contact" className="text-[#d4784a] hover:text-[#f4efe6]">
+          Start a project
+        </Link>
       </p>
     </div>
   );

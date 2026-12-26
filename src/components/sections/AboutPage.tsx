@@ -3,8 +3,9 @@ import { usePageTitle } from "../../hooks/usePageTitle";
 
 const AboutPage = () => {
   usePageTitle(
-    "About Yasir Subhani | Full-Stack and App Developer in Kolkata",
-    "About Yasir Subhani, a freelance full-stack developer in Kolkata with 6+ years building websites, Flutter apps, SaaS, and AI features."
+    "About Yasir Subhani | AI Agent Manager & Full-Stack Developer",
+    "About Yasir Subhani — AI Agent Manager and full-stack developer in Kolkata. 6+ years in React/Next/TypeScript, Flutter, SaaS, and AI agents for client workflows including RealtorOne.",
+    "/about",
   );
   return (
     <div className="w-full min-h-screen bg-primary py-20 relative overflow-hidden">
@@ -20,7 +21,7 @@ const AboutPage = () => {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute top-20 left-20 w-32 h-32 bg-[#915EFF] bg-opacity-10 rounded-full blur-xl"
+          className="absolute top-20 left-20 w-32 h-32 bg-[#d4784a] bg-opacity-10 rounded-full blur-xl"
         />
         <motion.div
           animate={{
@@ -32,7 +33,7 @@ const AboutPage = () => {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute top-40 right-20 w-24 h-24 bg-[#7B4FD9] bg-opacity-10 rounded-full blur-xl"
+          className="absolute top-40 right-20 w-24 h-24 bg-[#c9845c] bg-opacity-10 rounded-full blur-xl"
         />
         <motion.div
           animate={{
@@ -44,7 +45,7 @@ const AboutPage = () => {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute bottom-40 left-1/4 w-16 h-16 bg-[#915EFF] bg-opacity-20 rounded-full blur-lg"
+          className="absolute bottom-40 left-1/4 w-16 h-16 bg-[#d4784a] bg-opacity-20 rounded-full blur-lg"
         />
       </div>
 
@@ -68,25 +69,25 @@ const AboutPage = () => {
             }}
             className="inline-block mb-6"
           >
-            <div className="w-24 h-24 bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] rounded-full flex items-center justify-center mx-auto shadow-2xl">
+            <div className="w-24 h-24 bg-gradient-to-r from-[#d4784a] to-[#c9845c] rounded-full flex items-center justify-center mx-auto shadow-2xl">
               <span className="text-4xl">👨‍💻</span>
             </div>
           </motion.div>
           
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-white font-black md:text-[70px] sm:text-[60px] xs:text-[50px] text-[40px] mb-6 bg-gradient-to-r from-white via-[#915EFF] to-white bg-clip-text text-transparent"
+            className="text-white font-black md:text-[70px] sm:text-[60px] xs:text-[50px] text-[40px] mb-6 bg-gradient-to-r from-white via-[#d4784a] to-white bg-clip-text text-transparent"
           >
-            About Me
-          </motion.h2>
+            About Yasir Subhani
+          </motion.h1>
 
           {/* Small QR badge linking to portfolio */}
           <div className="flex justify-center mt-2">
-            <a href="https://yasirsubhani.tech" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs text-secondary border border-gray-700 rounded-lg px-3 py-1 hover:text-white hover:border-[#915EFF] transition-colors">
+            <a href="https://yasirsubhani.tech" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs text-secondary border border-gray-700 rounded-lg px-3 py-1 hover:text-white hover:border-[#d4784a] transition-colors">
               <span>Portfolio</span>
-              <span className="inline-block w-3 h-3 bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] rounded-sm" />
+              <span className="inline-block w-3 h-3 bg-gradient-to-r from-[#d4784a] to-[#c9845c] rounded-sm" />
             </a>
           </div>
           
@@ -125,13 +126,13 @@ const AboutPage = () => {
               className="bg-black-100 p-8 rounded-2xl border border-gray-800 backdrop-blur-sm relative overflow-hidden group"
             >
               {/* Animated Border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#915EFF] via-transparent to-[#7B4FD9] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#d4784a] via-transparent to-[#c9845c] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
               
               <h3 className="text-white text-2xl font-bold mb-6 flex items-center">
                 <motion.span 
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                  className="text-[#915EFF] mr-3 text-2xl"
+                  className="text-[#d4784a] mr-3 text-2xl"
                 >
                   👤
                 </motion.span>
@@ -154,12 +155,12 @@ const AboutPage = () => {
                   >
                     <motion.span 
                       whileHover={{ scale: 1.2, rotate: 5 }}
-                      className="text-[#915EFF] text-lg"
+                      className="text-[#d4784a] text-lg"
                     >
                       {item.icon}
                     </motion.span>
                     <span className="text-secondary">{item.label}</span>
-                    <span className="text-white font-medium group-hover/item:text-[#915EFF] transition-colors duration-300">
+                    <span className="text-white font-medium group-hover/item:text-[#d4784a] transition-colors duration-300">
                       {item.value}
                     </span>
                   </motion.div>
@@ -177,13 +178,13 @@ const AboutPage = () => {
               className="bg-black-100 p-8 rounded-2xl border border-gray-800 backdrop-blur-sm relative overflow-hidden group"
             >
               {/* Animated Border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#915EFF] via-transparent to-[#7B4FD9] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#d4784a] via-transparent to-[#c9845c] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
               
               <h3 className="text-white text-2xl font-bold mb-6 flex items-center">
                 <motion.span 
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                  className="text-[#915EFF] mr-3 text-2xl"
+                  className="text-[#d4784a] mr-3 text-2xl"
                 >
                   🎓
                 </motion.span>
@@ -229,10 +230,10 @@ const AboutPage = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
-                    className="border-l-4 border-[#915EFF] pl-4 group/edu"
+                    className="border-l-4 border-[#d4784a] pl-4 group/edu"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="text-white font-semibold text-lg group-hover/edu:text-[#915EFF] transition-colors duration-300">
+                      <h4 className="text-white font-semibold text-lg group-hover/edu:text-[#d4784a] transition-colors duration-300">
                         {edu.title}
                       </h4>
                       {edu.isCurrent && (
@@ -265,7 +266,7 @@ const AboutPage = () => {
                           whileInView={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.4, delay: 1.2 + index * 0.1 + tagIndex * 0.05 }}
                           whileHover={{ scale: 1.1, y: -2 }}
-                          className="px-3 py-1 bg-[#915EFF] bg-opacity-20 text-[#915EFF] rounded-full text-xs font-medium hover:bg-[#915EFF] hover:text-white transition-all duration-300 cursor-pointer"
+                          className="px-3 py-1 bg-[#d4784a] bg-opacity-20 text-[#d4784a] rounded-full text-xs font-medium hover:bg-[#d4784a] hover:text-white transition-all duration-300 cursor-pointer"
                         >
                           {tag}
                         </motion.span>
@@ -294,13 +295,13 @@ const AboutPage = () => {
               className="bg-black-100 p-8 rounded-2xl border border-gray-800 backdrop-blur-sm relative overflow-hidden group"
             >
               {/* Animated Border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#915EFF] via-transparent to-[#7B4FD9] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#d4784a] via-transparent to-[#c9845c] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
               
               <h3 className="text-white text-2xl font-bold mb-6 flex items-center">
                 <motion.span 
                   animate={{ rotate: [0, 15, -15, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-                  className="text-[#915EFF] mr-3 text-2xl"
+                  className="text-[#d4784a] mr-3 text-2xl"
                 >
                   🚀
                 </motion.span>
@@ -325,11 +326,11 @@ const AboutPage = () => {
                     <motion.span 
                       whileHover={{ scale: 1.3, rotate: 360 }}
                       transition={{ duration: 0.5 }}
-                      className="text-[#915EFF] text-lg"
+                      className="text-[#d4784a] text-lg"
                     >
                       {item.icon}
                     </motion.span>
-                    <span className="text-white group-hover/skill:text-[#915EFF] transition-colors duration-300">
+                    <span className="text-white group-hover/skill:text-[#d4784a] transition-colors duration-300">
                       {item.skill}
                     </span>
                   </motion.div>
@@ -346,13 +347,13 @@ const AboutPage = () => {
               className="bg-black-100 p-8 rounded-2xl border border-gray-800 backdrop-blur-sm relative overflow-hidden group"
             >
               {/* Animated Border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#915EFF] via-transparent to-[#7B4FD9] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#d4784a] via-transparent to-[#c9845c] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
               
               <h3 className="text-white text-2xl font-bold mb-6 flex items-center">
                 <motion.span 
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                  className="text-[#915EFF] mr-3 text-2xl"
+                  className="text-[#d4784a] mr-3 text-2xl"
                 >
                   🎯
                 </motion.span>
@@ -376,13 +377,13 @@ const AboutPage = () => {
           className="bg-black-100 p-8 rounded-2xl border border-gray-800 mb-20 backdrop-blur-sm relative overflow-hidden group"
         >
           {/* Animated Border */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#915EFF] via-transparent to-[#7B4FD9] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#d4784a] via-transparent to-[#c9845c] opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
           
           <h3 className="text-white text-2xl font-bold mb-6 flex items-center">
             <motion.span 
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-              className="text-[#915EFF] mr-3 text-2xl"
+              className="text-[#d4784a] mr-3 text-2xl"
             >
               📖
             </motion.span>
@@ -468,7 +469,7 @@ const AboutPage = () => {
               const data = await loadResumeDataAsync();
               downloadResumePdf(data.personal, "YasirSubhani-Resume.pdf", toPdfOptions(data));
             }}
-            className="bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] hover:from-[#7B4FD9] hover:to-[#915EFF] text-white px-10 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg text-lg"
+            className="bg-gradient-to-r from-[#d4784a] to-[#c9845c] hover:from-[#c9845c] hover:to-[#d4784a] text-white px-10 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg text-lg"
           >
             Download Resume
           </motion.button>
@@ -502,8 +503,8 @@ const AboutPage = () => {
               // remove unsupported boxShadow typing
             }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-gradient-to-r from-[#915EFF] to-[#7B4FD9] hover:from-[#7B4FD9] hover:to-[#915EFF] text-white px-10 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg text-lg"
+            onClick={() => { window.location.href = "/#contact"; }}
+            className="bg-gradient-to-r from-[#d4784a] to-[#c9845c] hover:from-[#c9845c] hover:to-[#d4784a] text-white px-10 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg text-lg"
           >
             Get In Touch
           </motion.button>
